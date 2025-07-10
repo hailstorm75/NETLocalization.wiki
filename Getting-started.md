@@ -172,6 +172,8 @@ This code is doing the following:
 3. Initializing the `CultureManager` - the singleton class for managing the current language of the application
 4. Registering the translation provider from the shared library into the translator
 
+[See here on how to load all translation providers in a single line.](https://github.com/hailstorm75/NETLocalization/wiki/Managing-multiple-translation-providers)
+
 ### WPF
 
 Reference the `Localization.WPF` library.
