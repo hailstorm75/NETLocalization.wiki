@@ -11,8 +11,8 @@ You need to have at least **Visual Studio Version 17.14.8** for the source gener
 
 | NuGet | Version |
 | ----- | ------- |
-| `Microsoft.CodeAnalysis.CSharp` | 4.14.0 |
-| `Microsoft.CodeAnalysis.Analyzers` | 4.14.0 |
+| [`Microsoft.CodeAnalysis.CSharp`](https://www.nuget.org/packages/Microsoft.CodeAnalysis.CSharp/) | 4.14.0 |
+| [`Microsoft.CodeAnalysis.Analyzers`](https://www.nuget.org/packages/Microsoft.CodeAnalysis.Analyzers/) | 4.14.0 |
 
 ## How do I create my localizations?
 
@@ -88,7 +88,7 @@ Create an XML file within your project, and add your translations in the followi
 
 </details>
 
-Edit the properties of the file and configure it to be an `AdditionalFiles`.
+Edit the properties of the file and configure it to be an [`AdditionalFiles`](https://github.com/dotnet/roslyn/blob/main/docs/analyzers/Using%20Additional%20Files.md).
 
 > In `Visual Studio` the option is called **C# analyzer additional file**
 
@@ -118,7 +118,7 @@ Next, create a C# class file called `*Provider.cs`, where `*` is the name of you
 
 > Note: You can name the class and file as you wish; no reflection or IL weaving *magic* is being done. This is recommended for a cleaner implementation.
 
-Now, decorate that class with the `TranslationProvider` attribute and specify the name of the XML in the round braces.
+Now, decorate that class with the [`TranslationProvider`](https://github.com/hailstorm75/NETLocalization/wiki/localizationsharedattributes-TranslationProviderAttribute) attribute and specify the name of the XML in the round braces.
 
 Here's how it should look:
 
@@ -147,9 +147,9 @@ The following are the correctly supported frameworks:
 - Avalonia
 - .NET MAUI
 
-Regardless of which UI framework you are using, the first step is always to register the `ITranslator` in your DI service. The examples will assume two things:
-1. You are using the default `Translator` type - you can create your own implementation if needed
-2. You are using CommunityToolkit.MVVM and its `Ioc` system for DI
+Regardless of which UI framework you are using, the first step is always to register the [`ITranslator`](https://github.com/hailstorm75/NETLocalization/wiki/localizationsharedinterfaces-ITranslator) in your DI service. The examples will assume two things:
+1. You are using the default [`Translator`](https://github.com/hailstorm75/NETLocalization/wiki/localizationshared-Translator) type - you can create your own implementation if needed
+2. You are using CommunityToolkit.MVVM and its [`Ioc`](https://learn.microsoft.com/en-us/dotnet/api/communitytoolkit.mvvm.dependencyinjection.ioc) system for DI
 
 In the relevant location of your UI app (e.g., for WPF it's `App.xaml.cs`), execute the following code:
 
@@ -167,10 +167,10 @@ translator.RegisterTranslations(MyLocalizationsProvider.GetTranslations());
 ```
 
 This code is doing the following:
-1. Registering DI services including `Translator` as `ITranslator`
-2. Configuring `Ioc` with the registered DI services collection
-3. Initializing the `CultureManager` - the singleton class for managing the current language of the application
-4. Registering the translation provider from the shared library into the translator
+1. Registering DI services including [`Translator`](https://github.com/hailstorm75/NETLocalization/wiki/localizationshared-Translator) as [`ITranslator`](https://github.com/hailstorm75/NETLocalization/wiki/localizationsharedinterfaces-ITranslator)
+2. Configuring [`Ioc`](https://learn.microsoft.com/en-us/dotnet/api/communitytoolkit.mvvm.dependencyinjection.ioc) with the registered DI services collection
+3. Initializing the [`CultureManager`](https://github.com/hailstorm75/NETLocalization/wiki/localizationshared-CultureManager) - the singleton class for managing the current language of the application
+4. [Registering](https://github.com/hailstorm75/NETLocalization/wiki/localizationsharedinterfaces-ITranslator#registertranslations-12) the translation provider from the shared library into the translator
 
 [See here on how to load all translation providers in a single line.](https://github.com/hailstorm75/NETLocalization/wiki/Managing-multiple-translation-providers)
 
